@@ -4,6 +4,8 @@ An inventory dashboard that answers three daily questions: what should be sold f
 
 **All products and numbers are invented sample data.** Nothing here comes from an employer.
 
+**Live dashboard:** https://om-stocksense.vercel.app
+
 ![StockSense dashboard](reports/dashboard.png)
 
 ## What it does
