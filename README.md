@@ -55,4 +55,8 @@ To use other data, replace the three CSV files in `data/` and keep the column na
 - No open orders are considered, because the data has none.
 - Orders are reviewed every 7 days. Delivery time and safety stock can be changed in the dashboard.
 
+## Author
+
+Om Vaghasiya, International Business Management student at Hochschule Furtwangen. [Portfolio](https://omvaghasiya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/om-vaghasiya-49aa06354/)
+
 The dashboard uses the Archivo typeface (SIL Open Font License 1.1).
