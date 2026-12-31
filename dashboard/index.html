@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockSense: inventory and expiry dashboard</title>
+<meta name="description" content="Interactive inventory dashboard on sample data: expiry risk, stock rotation, sales rates and reorder suggestions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <h1>StockSense</h1>
+    <p class="lead">Which stock should be sold first, what is likely to be wasted, and what needs ordering today.</p>
+    <p class="note">Sample data: all products and numbers are invented. Last day in the data: <span id="as-of"></span>.</p>
+  </div>
+</header>
+<main class="shell">
+  <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
+  <dl class="tiles" id="tiles" aria-live="polite"></dl>
+
+  <div class="two">
+    <section class="card" aria-labelledby="h-expiry">
+      <h2 id="h-expiry">Stock value by days until expiry</h2>
+      <p class="sub">Euros at cost. <span class="key"><i class="sw amber"></i>Sell within a week</span> <span class="key"><i class="sw ink"></i>Later</span></p>
+      <div class="columns" id="expiry"></div>
+    </section>
+    <section class="card" aria-labelledby="h-rotation">
+      <h2 id="h-rotation">What stock rotation changes</h2>
+      <p class="sub">Value thrown away in <span id="days"></span> days, with the same deliveries and the same demand.</p>
+      <div id="rotation"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-sales">
+    <div class="head">
+      <h2 id="h-sales">Units requested per day</h2>
+      <label>Product <select id="product"></select></label>
+    </div>
+    <p class="sub" id="sales-sub"></p>
+    <div class="plot" id="sales" tabindex="0" role="group" aria-label="Daily units line chart. Use the left and right arrow keys to read single days."></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-order">
+    <h2 id="h-order">Reorder list</h2>
+    <p class="sub">Change the assumptions and the list updates. Stock that will probably expire is not counted, and no order exceeds what sells within the shelf life.</p>
+    <div class="controls">
+      <label>Delivery time: <output id="lead-out"></output><input type="range" id="lead" min="1" max="7" value="2"></label>
+      <label>Safety stock: <output id="safety-out"></output><input type="range" id="safety" min="0" max="5" value="2"></label>
+    </div>
+    <p id="order-sum" class="sum" aria-live="polite"></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="h-order">
+      <table>
+        <thead><tr><th scope="col">Product</th><th scope="col">In stock</th><th scope="col">Likely to expire</th><th scope="col">Sold per day</th><th scope="col">Days of cover</th><th scope="col">Order now</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="shell foot">
+  <p>Built with Python, SQL (SQLite) and plain JavaScript. By <a href="https://github.com/vaghasiyaom312">Om Vaghasiya</a>.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
